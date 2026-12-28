@@ -6,7 +6,7 @@ CFLAGS = -ffreestanding -Wall -Wextra -g -Ic/include \
          -mgeneral-regs-only -mstrict-align -fno-pie \
          -fno-stack-protector -fno-asynchronous-unwind-tables \
          -fno-tree-loop-distribute-patterns
-OBJS = build/boot.o build/main.o build/uart.o
+OBJS = build/boot.o build/main.o build/uart.o build/memcpy.o
 all: build/kernel.elf
 build:
 	mkdir -p build
