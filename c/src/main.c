@@ -16,5 +16,5 @@ int main(){
     char memset_test[6];
     memset(memset_test,'a',5);
     sendStr(memset_test);
-    sendStr('\n');
+    sendChar('\n');
 }
