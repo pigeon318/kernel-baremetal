@@ -13,7 +13,8 @@ _start:
         b Loop
         done:
             bl main
-            hang
-            wfe
+            hang:
+                wfe
+                b hang
 
         

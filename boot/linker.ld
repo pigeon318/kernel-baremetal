@@ -1,5 +1,4 @@
 ENTRY(_start)
-STARTUP(boot.o)
 
 OUTPUT(kernel.bin)
 MEMORY {
