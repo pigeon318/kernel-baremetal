@@ -11,3 +11,13 @@ void sendStr(const char * c){
         sendChar(*c);
     }
 }
+void sendSize(size_t s){
+    char digits[20];
+    int count = 0;
+    do {digits[count] = s % 10 + '0';
+        s/=10;
+        count++;} while (s >0 );
+    for (int i = count; i > 0;i--){
+        *uart_add = digits[i-1];
+    }
+}

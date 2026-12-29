@@ -1,5 +1,6 @@
 #include "uart.h"
 #include "mem.h"
+#include "str.h"
 
 int main(){
     //uart driver test
@@ -48,6 +49,14 @@ int main(){
     else{
         sendStr("memcp t3 failed\n");
     }
-
-
+    
+    //strlen test
+    sendSize(strLen(""));
+    sendChar('\n');
+    sendSize(strLen("abc"));
+    sendChar('\n');
+    sendSize(strLen("hello\n"));
+    sendChar('\n');
+    sendSize(strLen("abcdefghijklmnopqrstuvwxyz"));
+    sendChar('\n');
 }
