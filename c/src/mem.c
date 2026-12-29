@@ -35,3 +35,18 @@ void * memmove(void * dest,const void * start_add, size_t amount){
     return dest;
 
 }
+int memcmp(const void * ad_1,const void * ad_2, size_t amount){
+    const unsigned char * a1 = ad_1;
+    const unsigned char * a2 = ad_2;
+    for (size_t i = 0; i < amount;i++){
+        if (a1[i] != a2[i]){
+            if (a1[i] > a2[i]){
+                return 1;
+            }
+            else{
+                return -1;
+            }
+        }
+    }
+    return 0;
+}

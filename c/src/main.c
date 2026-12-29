@@ -28,4 +28,26 @@ int main(){
     memmove(&memmove_test_2[0],&memmove_test_2[2],4);
     sendStr(memmove_test_2);
     sendChar('\n');
+
+    //memcmp test
+    if (memcmp("abc","abc",3) == 0){
+        sendStr("memcmp t1 worked\n");
+    }
+    else{
+        sendStr("memcp t1 failed\n");
+    }
+    if (memcmp("abc","abd",3) < 0){
+        sendStr("memcmp t2 worked\n");
+    }
+    else{
+        sendStr("memcp t2 failed\n");
+    }
+    if (memcmp("abd","abc",3) > 0){
+        sendStr("memcmp t3 worked\n");
+    }
+    else{
+        sendStr("memcp t3 failed\n");
+    }
+
+
 }
