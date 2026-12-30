@@ -86,5 +86,10 @@ int main(){
         sendStr("strcmp t4 failed\n");
     }
 
-
+    //strcpy test
+    const char * strcpy_test_str = "abcdefghijklmnop";
+    char strcpy_test_dest[17];
+    strCpy(strcpy_test_dest,strcpy_test_str);
+    sendStr(strcpy_test_dest); 
+    sendChar('\n');
 }

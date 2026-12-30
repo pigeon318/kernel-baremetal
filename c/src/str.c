@@ -24,3 +24,10 @@ int strCmp(const char * str1, const char * str2){
         }
     }
 }
+char * strCpy(char * dest,const char * string){
+    size_t len = strLen(string);
+    for (int i = 0; i < len+1;i++){
+        dest[i] = string[i];
+    }
+    return dest;
+}
