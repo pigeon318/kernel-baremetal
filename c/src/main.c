@@ -59,4 +59,32 @@ int main(){
     sendChar('\n');
     sendSize(strLen("abcdefghijklmnopqrstuvwxyz"));
     sendChar('\n');
+
+    //strcmp test
+    if (strCmp("abc","abc") == 0){
+        sendStr("strcmp t1 worked\n");
+    }
+    else{
+        sendStr("strcmp t1 failed\n");
+    }
+    if (strCmp("abc","abd") < 0){
+        sendStr("strcmp t2 worked\n");
+    }
+    else{
+        sendStr("strcmp t2 failed\n");
+    }
+    if (strCmp("abd","abc") > 0){
+        sendStr("strcmp t3 worked\n");
+    }
+    else{
+        sendStr("strcmp t3 failed\n");
+    }
+    if (strCmp("ab","abc") < 0){
+        sendStr("strcmp t4 worked\n");
+    }
+    else{
+        sendStr("strcmp t4 failed\n");
+    }
+
+
 }
