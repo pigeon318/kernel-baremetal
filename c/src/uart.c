@@ -29,3 +29,16 @@ char getChar(){
     char input = *uart_add;
     return input;
 }
+void getLine(char * buffer, size_t size){
+    size_t i =0;
+    for (;i < size -1;i++){
+        char uin = getChar();
+        if (uin == '\r'){
+            break;
+        }
+        buffer[i] = uin;
+        sendChar(uin);
+    }
+    buffer[i] = '\0';
+    sendChar('\n');
+}
