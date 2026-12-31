@@ -4,3 +4,4 @@
 void sendChar(char c);
 void sendStr(const char *);
 void sendSize(size_t s);
+char getChar();

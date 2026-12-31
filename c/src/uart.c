@@ -2,6 +2,7 @@
 #include <stdint.h>
 
 static volatile uint32_t * uart_add = (volatile uint32_t *)0x09000000;
+static volatile uint32_t * flag_reg = (volatile uint32_t *)0x09000018;
 
 void sendChar(char c){
     *uart_add = c;
@@ -20,4 +21,11 @@ void sendSize(size_t s){
     for (int i = count; i > 0;i--){
         *uart_add = digits[i-1];
     }
+}
+char getChar(){
+    while (*flag_reg&(1<<4)){
+
+    }
+    char input = *uart_add;
+    return input;
 }

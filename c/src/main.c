@@ -1,6 +1,7 @@
 #include "uart.h"
 #include "mem.h"
 #include "str.h"
+#include <stdbool.h>
 
 int main(){
     //uart driver test
@@ -92,4 +93,13 @@ int main(){
     strCpy(strcpy_test_dest,strcpy_test_str);
     sendStr(strcpy_test_dest); 
     sendChar('\n');
+
+    //getChar test
+    while (true){
+        char c = getChar();
+        sendChar(c);
+        if (c == '\r'){
+            sendChar('\n');
+        }
+    }
 }
