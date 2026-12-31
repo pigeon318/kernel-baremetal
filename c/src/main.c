@@ -3,7 +3,8 @@
 #include "str.h"
 #include <stdbool.h>
 #include "test.h"
+#include "shell.h"
 
 int main(){
-    
+    runshell();
 }
