@@ -31,13 +31,21 @@ char getChar(){
 }
 void getLine(char * buffer, size_t size){
     size_t i =0;
-    for (;i < size -1;i++){
+    while (i < size -1){
         char uin = getChar();
         if (uin == '\r'){
             break;
         }
+        if (uin == '\b' || uin == 127){
+            if ( i > 0){
+                i--;
+                sendStr("\b \b");
+            }
+            continue;
+        }
         buffer[i] = uin;
         sendChar(uin);
+        i++;
     }
     buffer[i] = '\0';
     sendChar('\n');
