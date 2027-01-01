@@ -35,13 +35,15 @@ void runshell(){
                 break;
             }
         }
+        bool matched = false;
         for (size_t i = 0;i < sizeof(commands) / sizeof(commands[0]);i++){
             if (strCmp(buffer,commands[i].name) == 0){
                 commands[i].function(arg);
+                matched = true;
             }
-            else{
-                sendStr("unknown command");
-            }
+        }
+        if (matched == false){
+            sendStr("unknown command\n");
         }
     }
 }
