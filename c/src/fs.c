@@ -1,5 +1,6 @@
 #include "fs.h"
 #include "str.h"
+#include "uart.h"
 
 static struct file files[MAX_FILES];
 
@@ -27,4 +28,11 @@ bool createFile(const char * name){
     }
         return false;
 }
-void 
+void listFiles(){
+    for (int i = 0; i < MAX_FILES;i++){
+        if(files[i].is_used == true){
+            sendStr(files[i].name);
+            sendChar('\n');
+        }
+    }
+}

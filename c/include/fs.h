@@ -14,3 +14,4 @@ struct file {
 
 bool createFile(const char * name);
 struct file * findFile(const char * name);
+void listFiles();
