@@ -12,7 +12,10 @@ struct command {
 };
 
 void help(const char * text);
-struct command commands[] = {{"help",help,"lists all commands"}, {"test", test,"runs tests"}, {"clear", clear,"clears the screen"}, {"echo", echo,"prints text"}};
+
+struct command commands[] = {{"help",help,"lists all commands"}, {"test", test,"runs tests"}, {"clear", clear,"clears the screen"}, {"echo", echo,"prints text"},
+{"new",new,"makes a new file"},{"list",list,"lists all files"}};
+
 void help(const char * text){
     for (size_t i = 0;i < sizeof(commands) / sizeof(commands[0]);i++){
         sendStr(commands[i].name);
