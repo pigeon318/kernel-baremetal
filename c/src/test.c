@@ -3,7 +3,7 @@
 #include "str.h"
 #include <stdbool.h>
 
-void test(){
+void test(const char * text){
     //uart driver test
     const char * hello = "Hello\n";
     sendStr(hello);

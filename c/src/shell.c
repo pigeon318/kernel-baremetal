@@ -3,15 +3,17 @@
 #include "str.h"
 #include "uart.h"
 #include <stdbool.h>
+#include "commands.h"
 
 struct command {
     const char * name;
-    void(*function)();
+    void(*function)(const char * text);
     const char * des;
 };
-void help();
-struct command commands[] = {{"help",help,"lists all commands"}, {"test", test,"runs tests"}};
-void help(){
+
+void help(const char * text);
+struct command commands[] = {{"help",help,"lists all commands"}, {"test", test,"runs tests"}, {"clear", clear,"clears the screen"}, {"echo", echo,"prints text"}};
+void help(const char * text){
     for (size_t i = 0;i < sizeof(commands) / sizeof(commands[0]);i++){
         sendStr(commands[i].name);
         sendStr(" - ");
@@ -23,11 +25,22 @@ void help(){
 void runshell(){
     while (true){
         sendStr(">>");
-        char buffer[128]; 
+        char buffer[128];
+        const char * arg = ""; 
         getLine(buffer,sizeof(buffer));
+        for (size_t i = 0; i < strLen(buffer);i++){
+            if (buffer[i] == ' '){
+                buffer[i] = '\0';
+                arg = &buffer[i+1];
+                break;
+            }
+        }
         for (size_t i = 0;i < sizeof(commands) / sizeof(commands[0]);i++){
             if (strCmp(buffer,commands[i].name) == 0){
-                commands[i].function();
+                commands[i].function(arg);
+            }
+            else{
+                sendStr("unknown command");
             }
         }
     }
