@@ -14,7 +14,8 @@ struct command {
 void help(const char * text);
 
 struct command commands[] = {{"help",help,"lists all commands"}, {"test", test,"runs tests"}, {"clear", clear,"clears the screen"}, {"echo", echo,"prints text"},
-{"new",new,"makes a new file"},{"list",list,"lists all files"}};
+{"new",new,"makes a new file"},{"list",list,"lists all files"},{"show",show,"show file contents"},
+{"write",write,"writes line to a file"}};
 
 void help(const char * text){
     for (size_t i = 0;i < sizeof(commands) / sizeof(commands[0]);i++){
